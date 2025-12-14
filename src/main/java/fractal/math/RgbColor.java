@@ -10,7 +10,7 @@ public record RgbColor(double red, double green, double blue) {
 
     public RgbColor blendHalf(RgbColor other) {
         return new RgbColor(
-            (this.red + other.red) * 0.5, (this.green + other.green) * 0.5, (this.blue + other.blue) * 0.5);
+                (this.red + other.red) * 0.5, (this.green + other.green) * 0.5, (this.blue + other.blue) * 0.5);
     }
 
     private double clamp01(double value) {
