@@ -4,12 +4,12 @@ echo "Testing image properties..."
 
 # Аргументы для запуска программы
 JAR_PATH="$1"
-ARGS="-w 800 -h 600 -o test_output.png"
+ARGS="-Dlog4j2.level=OFF -w 800 -h 600 -o test_output.png"
 
 # Генерация тестового изображения, если оно не существует
 if [ ! -f "test_output.png" ]; then
     echo "Generating test image..."
-    java -Dlog4j2.level=OFF -jar "$JAR_PATH" $ARGS
+    java -jar "$JAR_PATH" $ARGS
     # Проверка, была ли генерация успешной
     if [ $? -ne 0 ]; then
         echo "✗ Failed to generate test image"
@@ -35,11 +35,7 @@ case "test_output.png" in
 esac
 
 # Проверка, имеет ли файл содержимое (ненулевой размер)
-if command -v xxd >/dev/null 2>&1; then
-  PNG_SIGNATURE=$(dd if="test_output.png" bs=8 count=1 2>/dev/null | xxd -p)
-else
-  PNG_SIGNATURE=$(dd if="test_output.png" bs=8 count=1 2>/dev/null | od -An -tx1 | tr -d ' \n')
-fi
+FILE_SIZE=$(stat -c%s "test_output.png" 2>/dev/null || stat -f%z "test_output.png" 2>/dev/null)
 if [ "$FILE_SIZE" -gt 0 ]; then
     echo "✓ Image file has content (size: $FILE_SIZE bytes)"
 else
