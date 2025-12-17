@@ -22,7 +22,7 @@ stages:
 Run Linter:
   stage: validate
   script:
-    - mvn clean compile -am spotless:check modernizer:modernizer spotbugs:check pmd:check pmd:cpd-check
+    - ./mvnw clean compile -am spotless:check modernizer:modernizer spotbugs:check pmd:check pmd:cpd-check
 
 Run Test:
   stage: validate
@@ -31,14 +31,14 @@ Run Test:
   needs:
     - job: Run Linter
   script:
-    - mvn clean verify
+    - ./mvnw clean verify
 
 Build:
   stage: build
   extends:
     - .mvn.cache
   script:
-    - mvn clean package shade:shade -DskipTests=true -Djacoco.skip=true
+    - ./mvnw clean package shade:shade -DskipTests=true -Djacoco.skip=true
   artifacts:
     paths:
       - target/project-1.0.jar
