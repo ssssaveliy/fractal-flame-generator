@@ -1,10 +1,11 @@
 package fractal.image;
 
+import static fractal.math.MathUtils.clampUnit;
+
 import fractal.render.histogram.Histogram;
 import fractal.render.histogram.HistogramTile;
 import fractal.util.Constants;
 import java.awt.image.BufferedImage;
-import static fractal.math.MathUtils.clampUnit;
 
 public final class ToneMapper {
 

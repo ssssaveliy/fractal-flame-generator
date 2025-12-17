@@ -1,8 +1,8 @@
 package fractal.render;
 
 import fractal.config.RenderConfig;
-import fractal.math.RgbColor;
 import fractal.math.Point2D;
+import fractal.math.RgbColor;
 import fractal.render.histogram.Histogram;
 import fractal.render.mapping.CoordinateMapper;
 import fractal.render.symmetry.RotationalSymmetry;
@@ -35,11 +35,11 @@ public final class Worker implements Callable<Histogram> {
         RandomProvider random = new RandomProvider(seed);
 
         Point2D point = new Point2D(
-            random.nextDouble(Constants.PLANE_MIN_X, Constants.PLANE_MAX_X),
-            random.nextDouble(Constants.PLANE_MIN_Y, Constants.PLANE_MAX_Y));
+                random.nextDouble(Constants.PLANE_MIN_X, Constants.PLANE_MAX_X),
+                random.nextDouble(Constants.PLANE_MIN_Y, Constants.PLANE_MAX_Y));
 
         RgbColor currentColor =
-            new RgbColor(random.nextDouble(0.0, 1.0), random.nextDouble(0.0, 1.0), random.nextDouble(0.0, 1.0));
+                new RgbColor(random.nextDouble(0.0, 1.0), random.nextDouble(0.0, 1.0), random.nextDouble(0.0, 1.0));
 
         VariationRegistry registry = new VariationRegistry();
         VariationPipeline pipeline = new VariationPipeline(registry, config.variationWeights());
@@ -61,8 +61,7 @@ public final class Worker implements Callable<Histogram> {
                     int pixelX = CoordinateMapper.mapToPixelX(rotated.x(), config.width());
                     int pixelY = CoordinateMapper.mapToPixelY(rotated.y(), config.height());
 
-                    histogram.accumulate(
-                        pixelX, pixelY, currentColor.red(), currentColor.green(), currentColor.blue());
+                    histogram.accumulate(pixelX, pixelY, currentColor.red(), currentColor.green(), currentColor.blue());
                 }
             }
         }

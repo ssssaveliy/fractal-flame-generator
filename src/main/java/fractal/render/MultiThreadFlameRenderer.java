@@ -15,6 +15,7 @@ import java.util.concurrent.Future;
 public final class MultiThreadFlameRenderer implements FlameRenderer {
 
     private static final int MIN_THREADS = 1;
+    public static final long THREAD_SEED_OFFSET = 1_000_003L;
 
     private final ConsoleLogger logger;
     private final HistogramMerger merger;
@@ -42,8 +43,7 @@ public final class MultiThreadFlameRenderer implements FlameRenderer {
 
                 for (int t = 0; t < threads; t++) {
                     int steps = base + (t < rem ? 1 : 0);
-                    long seed = Double.doubleToLongBits(config.seed()) + (long) t * 1_000_003L;
-                    //TODO: проверить что за магическое число
+                    long seed = Double.doubleToLongBits(config.seed()) + (long) t * THREAD_SEED_OFFSET;
                     futures.add(pool.submit(new Worker(config, steps, seed, logger)));
                 }
 

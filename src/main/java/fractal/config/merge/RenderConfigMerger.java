@@ -1,12 +1,3 @@
-/*
- * RenderConfigMerger
- *
- * Version information: 1.0
- *
- * Date: 2025-12-14
- *
- * Copyright notice
- */
 package fractal.config.merge;
 
 import fractal.cli.CliArguments;

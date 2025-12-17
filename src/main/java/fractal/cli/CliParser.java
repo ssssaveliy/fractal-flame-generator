@@ -35,7 +35,6 @@ public final class CliParser {
                     value = descriptor.readInlineValue(token);
                     index += 1;
                 } else if (FLAG_KEYS.contains(descriptor.key())) {
-                    // флаг без значения
                     if (index + 1 < args.length && OptionDescriptor.findByToken(descriptors, args[index + 1]) == null) {
                         value = args[index + 1];
                         index += 2;

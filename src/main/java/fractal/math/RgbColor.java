@@ -2,6 +2,8 @@ package fractal.math;
 
 import static fractal.math.MathUtils.clampUnit;
 
+import fractal.util.Constants;
+
 public record RgbColor(double red, double green, double blue) {
 
     public RgbColor(double red, double green, double blue) {
@@ -12,6 +14,8 @@ public record RgbColor(double red, double green, double blue) {
 
     public RgbColor blendHalf(RgbColor other) {
         return new RgbColor(
-            (this.red + other.red) * 0.5, (this.green + other.green) * 0.5, (this.blue + other.blue) * 0.5);
+                (this.red + other.red) * Constants.AFFINE_SCALE_MAIN,
+                (this.green + other.green) * Constants.AFFINE_SCALE_MAIN,
+                (this.blue + other.blue) * Constants.AFFINE_SCALE_MAIN);
     }
 }

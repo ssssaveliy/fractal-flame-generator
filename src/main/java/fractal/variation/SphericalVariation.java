@@ -13,7 +13,7 @@ public final class SphericalVariation implements Variation {
         double x = input.x();
         double y = input.y();
         double r2 = x * x + y * y;
-        double denom = Math.max(r2, EPSILON);
-        return new Point2D(x / denom, y / denom);
+        double denim = Math.max(r2, EPSILON);
+        return new Point2D(x / denim, y / denim);
     }
 }

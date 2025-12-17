@@ -1,13 +1,15 @@
 package fractal.math;
 
+import fractal.util.Constants;
+
 public final class MathUtils {
 
     private MathUtils() {}
 
     public static double clampUnit(double value) {
-        if (value < 0.0) {
-            return 0.0;
+        if (value < Constants.AFFINE_SHEAR_ZERO) {
+            return Constants.AFFINE_SHEAR_ZERO;
         }
-        return Math.min(value, 1.0);
+        return Math.min(value, Constants.RANDOM_COLOR_MAX_EXCLUSIVE);
     }
 }

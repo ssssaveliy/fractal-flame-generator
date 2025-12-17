@@ -32,10 +32,10 @@ public final class CliToRenderConfigApplier {
         cfg = applyInt(cli, cfg, OptionKey.THREADS, RenderConfig::withThreads);
 
         cfg = applyString(cli, cfg, RenderConfig::withOutputPath);
-        cfg = applyDouble(cli, cfg, OptionKey.SEED, RenderConfig::withSeed);
+        cfg = applyLong(cli, cfg, RenderConfig::withSeed);
 
         cfg = applyBoolFlag(cli, cfg, RenderConfig::withGammaCorrection);
-        cfg = applyDouble(cli, cfg, OptionKey.GAMMA, RenderConfig::withGamma);
+        cfg = applyDouble(cli, cfg, RenderConfig::withGamma);
         cfg = applyInt(cli, cfg, OptionKey.SYMMETRY_LEVEL, RenderConfig::withSymmetryLevel);
 
         String affineRaw = cli.get(OptionKey.AFFINE_PARAMS).orElse(null);
@@ -65,15 +65,27 @@ public final class CliToRenderConfigApplier {
         }
     }
 
-    private RenderConfig applyDouble(CliArguments cli, RenderConfig cfg, OptionKey key, DoubleSetter setter) {
-        String raw = cli.get(key).orElse(null);
+    private RenderConfig applyDouble(CliArguments cli, RenderConfig cfg, DoubleSetter setter) {
+        String raw = cli.get(OptionKey.GAMMA).orElse(null);
         if (raw == null) {
             return cfg;
         }
         try {
             return setter.set(cfg, Double.parseDouble(raw));
         } catch (NumberFormatException ex) {
-            throw new IllegalArgumentException("Invalid double for " + key + ": " + raw, ex);
+            throw new IllegalArgumentException("Invalid double for " + OptionKey.GAMMA + ": " + raw, ex);
+        }
+    }
+
+    private RenderConfig applyLong(CliArguments cli, RenderConfig cfg, LongSetter setter) {
+        String raw = cli.get(OptionKey.SEED).orElse(null);
+        if (raw == null) {
+            return cfg;
+        }
+        try {
+            return setter.set(cfg, Long.parseLong(raw));
+        } catch (NumberFormatException ex) {
+            throw new IllegalArgumentException("Invalid long for " + OptionKey.SEED + ": " + raw, ex);
         }
     }
 
@@ -92,21 +104,5 @@ public final class CliToRenderConfigApplier {
         }
         boolean value = raw.isBlank() || Boolean.parseBoolean(raw);
         return setter.set(cfg, value);
-    }
-
-    private interface IntSetter {
-        RenderConfig set(RenderConfig cfg, int v);
-    }
-
-    private interface DoubleSetter {
-        RenderConfig set(RenderConfig cfg, double v);
-    }
-
-    private interface StringSetter {
-        RenderConfig set(RenderConfig cfg, String v);
-    }
-
-    private interface BoolSetter {
-        RenderConfig set(RenderConfig cfg, boolean v);
     }
 }

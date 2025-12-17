@@ -11,7 +11,7 @@ public final class RenderConfig {
     private final int height;
     private final int iterationCount;
     private final String outputPath;
-    private final double seed;
+    private final long seed;
 
     private final int threads;
 
@@ -28,7 +28,7 @@ public final class RenderConfig {
             int height,
             int iterationCount,
             String outputPath,
-            double seed,
+            long seed,
             int threads,
             boolean gammaCorrection,
             double gamma,
@@ -58,7 +58,7 @@ public final class RenderConfig {
             int height,
             int iterationCount,
             String outputPath,
-            double seed,
+            long seed,
             List<VariationWeight> variationWeights) {
         this(
                 width,
@@ -90,7 +90,7 @@ public final class RenderConfig {
         return outputPath;
     }
 
-    public double seed() {
+    public long seed() {
         return seed;
     }
 
@@ -174,7 +174,7 @@ public final class RenderConfig {
                 affineParams);
     }
 
-    public RenderConfig withSeed(double value) {
+    public RenderConfig withSeed(long value) {
         return new RenderConfig(
                 width,
                 height,

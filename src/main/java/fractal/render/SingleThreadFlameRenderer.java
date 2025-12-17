@@ -2,8 +2,8 @@ package fractal.render;
 
 import fractal.config.RenderConfig;
 import fractal.image.ToneMapper;
-import fractal.math.RgbColor;
 import fractal.math.Point2D;
+import fractal.math.RgbColor;
 import fractal.render.histogram.Histogram;
 import fractal.render.mapping.CoordinateMapper;
 import fractal.render.symmetry.RotationalSymmetry;
@@ -36,8 +36,10 @@ public final class SingleThreadFlameRenderer implements FlameRenderer {
                 random.nextDouble(Constants.PLANE_MIN_X, Constants.PLANE_MAX_X),
                 random.nextDouble(Constants.PLANE_MIN_Y, Constants.PLANE_MAX_Y));
 
-            RgbColor currentColor =
-                new RgbColor(random.nextDouble(0.0, 1.0), random.nextDouble(0.0, 1.0), random.nextDouble(0.0, 1.0));
+            RgbColor currentColor = new RgbColor(
+                random.nextDouble(Constants.AFFINE_SHEAR_ZERO, Constants.RANDOM_COLOR_MAX_EXCLUSIVE),
+                random.nextDouble(Constants.AFFINE_SHEAR_ZERO, Constants.RANDOM_COLOR_MAX_EXCLUSIVE),
+                random.nextDouble(Constants.AFFINE_SHEAR_ZERO, Constants.RANDOM_COLOR_MAX_EXCLUSIVE));
 
             int totalSteps = config.iterationCount();
             int progressStep = Math.max(1, totalSteps / 10);
