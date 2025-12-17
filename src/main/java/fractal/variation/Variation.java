@@ -1,7 +1,7 @@
 package fractal.variation;
 
-import fractal.math.Vec2;
+import fractal.math.Point2D;
 
 public interface Variation {
-    Vec2 apply(Vec2 input);
+    Point2D apply(Point2D input);
 }

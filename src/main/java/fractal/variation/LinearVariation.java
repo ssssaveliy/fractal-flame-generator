@@ -1,13 +1,13 @@
 package fractal.variation;
 
-import fractal.math.Vec2;
+import fractal.math.Point2D;
 
 public final class LinearVariation implements Variation {
 
     public LinearVariation() {}
 
     @Override
-    public Vec2 apply(Vec2 input) {
+    public Point2D apply(Point2D input) {
         return input;
     }
 }

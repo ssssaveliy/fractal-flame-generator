@@ -1,6 +1,6 @@
 package fractal.transform;
 
-import fractal.math.Vec2;
+import fractal.math.Point2D;
 
 public final class AffineTransform2D {
 
@@ -20,9 +20,9 @@ public final class AffineTransform2D {
         this.f = f;
     }
 
-    public Vec2 apply(Vec2 point) {
+    public Point2D apply(Point2D point) {
         double x = point.x();
         double y = point.y();
-        return new Vec2(a * x + b * y + c, d * x + e * y + f);
+        return new Point2D(a * x + b * y + c, d * x + e * y + f);
     }
 }

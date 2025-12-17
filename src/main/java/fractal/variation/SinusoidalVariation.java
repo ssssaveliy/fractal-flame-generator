@@ -1,13 +1,13 @@
 package fractal.variation;
 
-import fractal.math.Vec2;
+import fractal.math.Point2D;
 
 public final class SinusoidalVariation implements Variation {
 
     public SinusoidalVariation() {}
 
     @Override
-    public Vec2 apply(Vec2 input) {
-        return new Vec2(Math.sin(input.x()), Math.sin(input.y()));
+    public Point2D apply(Point2D input) {
+        return new Point2D(Math.sin(input.x()), Math.sin(input.y()));
     }
 }

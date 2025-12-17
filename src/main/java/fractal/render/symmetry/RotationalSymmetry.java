@@ -1,6 +1,6 @@
 package fractal.render.symmetry;
 
-import fractal.math.Vec2;
+import fractal.math.Point2D;
 
 public final class RotationalSymmetry {
 
@@ -21,7 +21,7 @@ public final class RotationalSymmetry {
         return level;
     }
 
-    public Vec2 rotate(Vec2 point, int index) {
+    public Point2D rotate(Point2D point, int index) {
         if (index < 0 || index >= level) {
             throw new IllegalArgumentException("symmetry index out of range: " + index);
         }
@@ -36,6 +36,6 @@ public final class RotationalSymmetry {
         double x = point.x();
         double y = point.y();
 
-        return new Vec2(x * cos - y * sin, x * sin + y * cos);
+        return new Point2D(x * cos - y * sin, x * sin + y * cos);
     }
 }

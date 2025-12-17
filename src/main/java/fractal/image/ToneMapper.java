@@ -4,6 +4,7 @@ import fractal.render.histogram.Histogram;
 import fractal.render.histogram.HistogramTile;
 import fractal.util.Constants;
 import java.awt.image.BufferedImage;
+import static fractal.math.MathUtils.clampUnit;
 
 public final class ToneMapper {
 
@@ -54,7 +55,7 @@ public final class ToneMapper {
     }
 
     private void writeTile(
-            BufferedImage image, HistogramTile tile, double logMax, boolean gammaCorrection, double invGamma) {
+        BufferedImage image, HistogramTile tile, double logMax, boolean gammaCorrection, double invGamma) {
         int[] hitCount = tile.hitCount();
         double[] redChannelSum = tile.redChannelSum();
         double[] greenChannelSum = tile.greenChannelSum();
@@ -83,9 +84,9 @@ public final class ToneMapper {
                 double b = blueAvg * brightness;
 
                 if (gammaCorrection) {
-                    r = Math.pow(clamp01(r), invGamma);
-                    g = Math.pow(clamp01(g), invGamma);
-                    b = Math.pow(clamp01(b), invGamma);
+                    r = Math.pow(clampUnit(r), invGamma);
+                    g = Math.pow(clampUnit(g), invGamma);
+                    b = Math.pow(clampUnit(b), invGamma);
                 }
 
                 int red = toByte(r);
@@ -109,14 +110,7 @@ public final class ToneMapper {
     }
 
     private int toByte(double value) {
-        double clamped = clamp01(value);
+        double clamped = clampUnit(value);
         return (int) Math.round(clamped * 255.0);
-    }
-
-    private double clamp01(double value) {
-        if (value < 0.0) {
-            return 0.0;
-        }
-        return Math.min(value, 1.0);
     }
 }

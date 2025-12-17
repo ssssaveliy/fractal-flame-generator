@@ -1,6 +1,6 @@
 package fractal.variation;
 
-import fractal.math.Vec2;
+import fractal.math.Point2D;
 
 public final class SphericalVariation implements Variation {
 
@@ -9,11 +9,11 @@ public final class SphericalVariation implements Variation {
     public SphericalVariation() {}
 
     @Override
-    public Vec2 apply(Vec2 input) {
+    public Point2D apply(Point2D input) {
         double x = input.x();
         double y = input.y();
         double r2 = x * x + y * y;
         double denom = Math.max(r2, EPSILON);
-        return new Vec2(x / denom, y / denom);
+        return new Point2D(x / denom, y / denom);
     }
 }

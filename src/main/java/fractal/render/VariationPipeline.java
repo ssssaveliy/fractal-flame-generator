@@ -1,7 +1,7 @@
 package fractal.render;
 
 import fractal.config.VariationWeight;
-import fractal.math.Vec2;
+import fractal.math.Point2D;
 import fractal.variation.Variation;
 import fractal.variation.VariationRegistry;
 import java.util.List;
@@ -16,7 +16,7 @@ public final class VariationPipeline {
         this.weights = List.copyOf(weights);
     }
 
-    public Vec2 applyAll(Vec2 input) {
+    public Point2D applyAll(Point2D input) {
         double sumWeights = 0.0;
         for (VariationWeight w : weights) {
             sumWeights += w.weight();
@@ -33,12 +33,12 @@ public final class VariationPipeline {
                 continue;
             }
             Variation v = registry.get(w.type());
-            Vec2 p = v.apply(input);
+            Point2D p = v.apply(input);
             double normalized = w.weight() / sumWeights;
             outX += normalized * p.x();
             outY += normalized * p.y();
         }
 
-        return new Vec2(outX, outY);
+        return new Point2D(outX, outY);
     }
 }
