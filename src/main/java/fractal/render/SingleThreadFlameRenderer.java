@@ -33,13 +33,13 @@ public final class SingleThreadFlameRenderer implements FlameRenderer {
             RandomProvider random = new RandomProvider(Double.doubleToLongBits(config.seed()));
 
             Point2D point = new Point2D(
-                random.nextDouble(Constants.PLANE_MIN_X, Constants.PLANE_MAX_X),
-                random.nextDouble(Constants.PLANE_MIN_Y, Constants.PLANE_MAX_Y));
+                    random.nextDouble(Constants.PLANE_MIN_X, Constants.PLANE_MAX_X),
+                    random.nextDouble(Constants.PLANE_MIN_Y, Constants.PLANE_MAX_Y));
 
             RgbColor currentColor = new RgbColor(
-                random.nextDouble(Constants.AFFINE_SHEAR_ZERO, Constants.RANDOM_COLOR_MAX_EXCLUSIVE),
-                random.nextDouble(Constants.AFFINE_SHEAR_ZERO, Constants.RANDOM_COLOR_MAX_EXCLUSIVE),
-                random.nextDouble(Constants.AFFINE_SHEAR_ZERO, Constants.RANDOM_COLOR_MAX_EXCLUSIVE));
+                    random.nextDouble(Constants.AFFINE_SHEAR_ZERO, Constants.RANDOM_COLOR_MAX_EXCLUSIVE),
+                    random.nextDouble(Constants.AFFINE_SHEAR_ZERO, Constants.RANDOM_COLOR_MAX_EXCLUSIVE),
+                    random.nextDouble(Constants.AFFINE_SHEAR_ZERO, Constants.RANDOM_COLOR_MAX_EXCLUSIVE));
 
             int totalSteps = config.iterationCount();
             int progressStep = Math.max(1, totalSteps / 10);
@@ -65,7 +65,7 @@ public final class SingleThreadFlameRenderer implements FlameRenderer {
                         int pixelY = CoordinateMapper.mapToPixelY(point.y(), config.height());
 
                         histogram.accumulate(
-                            pixelX, pixelY, currentColor.red(), currentColor.green(), currentColor.blue());
+                                pixelX, pixelY, currentColor.red(), currentColor.green(), currentColor.blue());
                     }
                 }
 

@@ -56,7 +56,7 @@ public final class ToneMapper {
     }
 
     private void writeTile(
-        BufferedImage image, HistogramTile tile, double logMax, boolean gammaCorrection, double invGamma) {
+            BufferedImage image, HistogramTile tile, double logMax, boolean gammaCorrection, double invGamma) {
         int[] hitCount = tile.hitCount();
         double[] redChannelSum = tile.redChannelSum();
         double[] greenChannelSum = tile.greenChannelSum();
