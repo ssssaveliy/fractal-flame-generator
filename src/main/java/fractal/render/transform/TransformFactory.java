@@ -23,7 +23,7 @@ public final class TransformFactory {
         try {
             RandomProvider random = new RandomProvider(Double.doubleToLongBits(seed) ^ LONG);
 
-            fractal.transform.ColoredTransform t1 = new fractal.transform.ColoredTransform(
+            ColoredTransform t1 = new ColoredTransform(
                     new AffineTransform2D(
                             AFFINE_SCALE_MAIN,
                             AFFINE_SHEAR_ZERO,
@@ -36,7 +36,7 @@ public final class TransformFactory {
                             random.nextDouble(AFFINE_SHEAR_ZERO, RANDOM_COLOR_MAX_EXCLUSIVE),
                             random.nextDouble(AFFINE_SHEAR_ZERO, RANDOM_COLOR_MAX_EXCLUSIVE)));
 
-            fractal.transform.ColoredTransform t2 = new fractal.transform.ColoredTransform(
+            ColoredTransform t2 = new ColoredTransform(
                     new AffineTransform2D(
                             AFFINE_SCALE_SECONDARY,
                             AFFINE_SHEAR_SECONDARY,
@@ -49,7 +49,7 @@ public final class TransformFactory {
                             random.nextDouble(AFFINE_SHEAR_ZERO, RANDOM_COLOR_MAX_EXCLUSIVE),
                             random.nextDouble(AFFINE_SHEAR_ZERO, RANDOM_COLOR_MAX_EXCLUSIVE)));
 
-            fractal.transform.ColoredTransform t3 = new fractal.transform.ColoredTransform(
+            ColoredTransform t3 = new ColoredTransform(
                     new AffineTransform2D(
                             AFFINE_SCALE_TERTIARY,
                             -AFFINE_SCALE_TERTIARY,

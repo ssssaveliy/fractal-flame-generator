@@ -14,7 +14,7 @@ public final class RotationalSymmetry {
             throw new IllegalArgumentException("symmetry_level must be >= " + MIN_LEVEL);
         }
         this.level = level;
-        this.angleStepRad = (2.0 * Math.PI) / (double) level;
+        this.angleStepRad = 2.0 * Math.PI / level;
     }
 
     public int level() {

@@ -70,7 +70,7 @@ public final class SingleThreadFlameRenderer implements FlameRenderer {
                 }
 
                 if ((step + 1) % progressStep == 0) {
-                    int percent = (int) (((long) (step + 1) * 100L) / (long) totalSteps);
+                    int percent = (int) ((long) (step + 1) * 100L / totalSteps);
                     logger.info("Progress: " + percent + "%");
                 }
             }

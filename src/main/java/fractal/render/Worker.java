@@ -20,11 +20,13 @@ public final class Worker implements Callable<Histogram> {
     private final RenderConfig config;
     private final int steps;
     private final long seed;
+    private final ConsoleLogger logger;
 
     public Worker(RenderConfig config, int steps, long seed, ConsoleLogger logger) {
         this.config = config;
         this.steps = steps;
         this.seed = seed;
+        this.logger = logger;
     }
 
     @Override
@@ -67,5 +69,9 @@ public final class Worker implements Callable<Histogram> {
         }
 
         return histogram;
+    }
+
+    public ConsoleLogger getLogger() {
+        return logger;
     }
 }
