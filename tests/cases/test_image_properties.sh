@@ -35,7 +35,11 @@ case "test_output.png" in
 esac
 
 # Проверка, имеет ли файл содержимое (ненулевой размер)
-FILE_SIZE=$(stat -c%s "test_output.png" 2>/dev/null || stat -f%z "test_output.png" 2>/dev/null)
+if command -v xxd >/dev/null 2>&1; then
+  PNG_SIGNATURE=$(dd if="test_output.png" bs=8 count=1 2>/dev/null | xxd -p)
+else
+  PNG_SIGNATURE=$(dd if="test_output.png" bs=8 count=1 2>/dev/null | od -An -tx1 | tr -d ' \n')
+fi
 if [ "$FILE_SIZE" -gt 0 ]; then
     echo "✓ Image file has content (size: $FILE_SIZE bytes)"
 else
