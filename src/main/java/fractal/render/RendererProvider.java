@@ -22,6 +22,6 @@ public final class RendererProvider {
             return new SingleThreadFlameRenderer(logger);
         }
 
-        return new MultiThreadFlameRenderer(logger);
+        return new MultiThreadFlameRenderer();
     }
 }

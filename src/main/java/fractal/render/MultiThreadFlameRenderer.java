@@ -4,7 +4,6 @@ import fractal.config.RenderConfig;
 import fractal.image.ToneMapper;
 import fractal.render.histogram.Histogram;
 import fractal.render.histogram.HistogramMerger;
-import fractal.util.ConsoleLogger;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.List;
@@ -17,11 +16,9 @@ public final class MultiThreadFlameRenderer implements FlameRenderer {
     private static final int MIN_THREADS = 1;
     public static final long THREAD_SEED_OFFSET = 1_000_003L;
 
-    private final ConsoleLogger logger;
     private final HistogramMerger merger;
 
-    public MultiThreadFlameRenderer(ConsoleLogger logger) {
-        this.logger = logger;
+    public MultiThreadFlameRenderer() {
         this.merger = new HistogramMerger();
     }
 
@@ -29,12 +26,8 @@ public final class MultiThreadFlameRenderer implements FlameRenderer {
     public BufferedImage render(RenderConfig config) {
         try {
             int threads = Math.max(MIN_THREADS, config.threads());
-            if (threads == 1) {
-                return new SingleThreadFlameRenderer(logger).render(config);
-            }
 
-            ExecutorService pool = Executors.newFixedThreadPool(threads);
-            try {
+            try (ExecutorService pool = Executors.newFixedThreadPool(threads)) {
                 List<Future<Histogram>> futures = new ArrayList<>(threads);
 
                 int total = config.iterationCount();
@@ -44,7 +37,7 @@ public final class MultiThreadFlameRenderer implements FlameRenderer {
                 for (int t = 0; t < threads; t++) {
                     int steps = base + (t < rem ? 1 : 0);
                     long seed = Double.doubleToLongBits(config.seed()) + (long) t * THREAD_SEED_OFFSET;
-                    futures.add(pool.submit(new Worker(config, steps, seed, logger)));
+                    futures.add(pool.submit(new Worker(config, steps, seed)));
                 }
 
                 Histogram result = new Histogram(config.width(), config.height());
@@ -55,8 +48,6 @@ public final class MultiThreadFlameRenderer implements FlameRenderer {
 
                 ToneMapper toneMapper = new ToneMapper();
                 return toneMapper.toImage(result, config.gammaCorrection(), config.gamma());
-            } finally {
-                pool.shutdownNow();
             }
         } catch (Exception exception) {
             throw new IllegalStateException("Render failed: " + exception.getMessage(), exception);

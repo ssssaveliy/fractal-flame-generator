@@ -6,7 +6,7 @@ import java.io.IOException;
 import java.nio.file.Path;
 import javax.imageio.ImageIO;
 
-public final class PngImageWriter {
+public final class PngImageWriter implements ImageWriter {
 
     public PngImageWriter() {}
 

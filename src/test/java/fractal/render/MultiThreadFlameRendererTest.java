@@ -4,7 +4,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import fractal.config.RenderConfig;
 import fractal.config.RenderConfigFactory;
-import fractal.util.ConsoleLogger;
 import java.awt.image.BufferedImage;
 import org.junit.jupiter.api.Test;
 
@@ -19,8 +18,7 @@ class MultiThreadFlameRendererTest {
 
     @Test
     void render_whenThreadsIsOne_returnsImageWithExpectedWidth() {
-        ConsoleLogger logger = new ConsoleLogger();
-        MultiThreadFlameRenderer renderer = new MultiThreadFlameRenderer(logger);
+        MultiThreadFlameRenderer renderer = new MultiThreadFlameRenderer();
 
         RenderConfigFactory factory = new RenderConfigFactory();
         RenderConfig config = factory.defaultConfig()
@@ -36,8 +34,7 @@ class MultiThreadFlameRendererTest {
 
     @Test
     void render_whenThreadsIsMoreThanOne_returnsImageWithExpectedWidth() {
-        ConsoleLogger logger = new ConsoleLogger();
-        MultiThreadFlameRenderer renderer = new MultiThreadFlameRenderer(logger);
+        MultiThreadFlameRenderer renderer = new MultiThreadFlameRenderer();
 
         RenderConfigFactory factory = new RenderConfigFactory();
         RenderConfig config = factory.defaultConfig()
@@ -53,8 +50,7 @@ class MultiThreadFlameRendererTest {
 
     @Test
     void render_whenConfigIsNull_wrapsException() {
-        ConsoleLogger logger = new ConsoleLogger();
-        MultiThreadFlameRenderer renderer = new MultiThreadFlameRenderer(logger);
+        MultiThreadFlameRenderer renderer = new MultiThreadFlameRenderer();
 
         assertThrows(IllegalStateException.class, () -> renderer.render(null));
     }

@@ -5,6 +5,7 @@ import fractal.cli.CliParser;
 import fractal.config.RenderConfig;
 import fractal.config.RenderConfigFactory;
 import fractal.config.RenderConfigProvider;
+import fractal.image.ImageWriter;
 import fractal.image.PngImageWriter;
 import fractal.render.FlameRenderer;
 import fractal.render.RendererProvider;
@@ -17,14 +18,14 @@ public final class Main {
     private final CliParser cliParser;
     private final RenderConfigFactory configFactory;
     private final RendererProvider rendererProvider;
-    private final PngImageWriter imageWriter;
+    private final ImageWriter imageWriter;
 
     public Main(
             ConsoleLogger logger,
             CliParser cliParser,
             RenderConfigFactory configFactory,
             RendererProvider rendererProvider,
-            PngImageWriter imageWriter) {
+            ImageWriter imageWriter) {
         this.logger = logger;
         this.cliParser = cliParser;
         this.configFactory = configFactory;

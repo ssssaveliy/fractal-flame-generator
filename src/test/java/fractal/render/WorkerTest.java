@@ -5,7 +5,6 @@ import static org.junit.jupiter.api.Assertions.*;
 import fractal.config.RenderConfig;
 import fractal.config.RenderConfigFactory;
 import fractal.render.histogram.Histogram;
-import fractal.util.ConsoleLogger;
 import org.junit.jupiter.api.Test;
 
 class WorkerTest {
@@ -23,7 +22,7 @@ class WorkerTest {
         RenderConfig config =
                 new RenderConfigFactory().defaultConfig().withWidth(WIDTH).withHeight(HEIGHT);
 
-        Worker worker = new Worker(config, STEPS_ZERO, SEED, new ConsoleLogger());
+        Worker worker = new Worker(config, STEPS_ZERO, SEED);
 
         Histogram histogram = worker.call();
 
@@ -36,7 +35,7 @@ class WorkerTest {
         RenderConfig config =
                 new RenderConfigFactory().defaultConfig().withWidth(WIDTH).withHeight(HEIGHT);
 
-        Worker worker = new Worker(config, STEPS_SMALL, SEED, new ConsoleLogger());
+        Worker worker = new Worker(config, STEPS_SMALL, SEED);
 
         Histogram histogram = worker.call();
 
@@ -46,7 +45,7 @@ class WorkerTest {
 
     @Test
     void call_whenConfigIsNull_throwsException() {
-        Worker worker = new Worker(null, STEPS_SMALL, SEED, new ConsoleLogger());
+        Worker worker = new Worker(null, STEPS_SMALL, SEED);
 
         assertThrows(RuntimeException.class, worker::call);
     }

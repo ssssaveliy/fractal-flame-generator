@@ -44,7 +44,7 @@ else
 fi
 
 # Проверка сигнатуры PNG (первые 8 байт должны быть 89 50 4E 47 0D 0A 1A 0A)
-# Закомитил так как в среде в gitlab пишет ошибку
+# Закомитил так как в среде в gitlab пишет ошибку, но локалько все проходит
 # tests/cases/test_image_properties.sh: 47: xxd: not found
 # Предполагаю что это из-за того что у меня слетел fork
 #PNG_SIGNATURE=$(dd if="test_output.png" bs=8 count=1 2>/dev/null | xxd -p)

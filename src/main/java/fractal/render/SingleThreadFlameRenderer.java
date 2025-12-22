@@ -60,9 +60,10 @@ public final class SingleThreadFlameRenderer implements FlameRenderer {
 
                 if (step >= Constants.SKIP_INITIAL_ITERATIONS) {
                     for (int k = 0; k < symmetry.level(); k++) {
+                        Point2D rotated = symmetry.rotate(point, k);
 
-                        int pixelX = CoordinateMapper.mapToPixelX(point.x(), config.width());
-                        int pixelY = CoordinateMapper.mapToPixelY(point.y(), config.height());
+                        int pixelX = CoordinateMapper.mapToPixelX(rotated.x(), config.width());
+                        int pixelY = CoordinateMapper.mapToPixelY(rotated.y(), config.height());
 
                         histogram.accumulate(
                                 pixelX, pixelY, currentColor.red(), currentColor.green(), currentColor.blue());
