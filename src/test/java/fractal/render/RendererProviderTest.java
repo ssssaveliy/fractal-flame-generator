@@ -4,7 +4,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import fractal.config.RenderConfig;
 import fractal.config.RenderConfigFactory;
-import fractal.util.ConsoleLogger;
 import org.junit.jupiter.api.Test;
 
 class RendererProviderTest {
@@ -14,14 +13,14 @@ class RendererProviderTest {
 
     @Test
     void get_whenConfigIsNull_throws() {
-        RendererProvider provider = new RendererProvider(new ConsoleLogger());
+        RendererProvider provider = new RendererProvider();
 
         assertThrows(IllegalArgumentException.class, () -> provider.get(null));
     }
 
     @Test
     void get_whenThreadsIsOne_returnsSingleThreadRenderer() {
-        RendererProvider provider = new RendererProvider(new ConsoleLogger());
+        RendererProvider provider = new RendererProvider();
 
         RenderConfig config = new RenderConfigFactory().defaultConfig().withThreads(THREADS_ONE);
 
@@ -32,7 +31,7 @@ class RendererProviderTest {
 
     @Test
     void get_whenThreadsGreaterThanOne_returnsMultiThreadRenderer() {
-        RendererProvider provider = new RendererProvider(new ConsoleLogger());
+        RendererProvider provider = new RendererProvider();
 
         RenderConfig config = new RenderConfigFactory().defaultConfig().withThreads(THREADS_TWO);
 

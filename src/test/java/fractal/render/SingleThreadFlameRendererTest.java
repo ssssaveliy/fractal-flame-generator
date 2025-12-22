@@ -4,7 +4,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import fractal.config.RenderConfig;
 import fractal.config.RenderConfigFactory;
-import fractal.util.ConsoleLogger;
 import java.awt.image.BufferedImage;
 import org.junit.jupiter.api.Test;
 
@@ -18,14 +17,14 @@ class SingleThreadFlameRendererTest {
 
     @Test
     void render_whenConfigIsNull_wrapsException() {
-        SingleThreadFlameRenderer renderer = new SingleThreadFlameRenderer(new ConsoleLogger());
+        SingleThreadFlameRenderer renderer = new SingleThreadFlameRenderer();
 
         assertThrows(IllegalStateException.class, () -> renderer.render(null));
     }
 
     @Test
     void render_whenConfigIsValid_returnsImageWithExpectedWidth() {
-        SingleThreadFlameRenderer renderer = new SingleThreadFlameRenderer(new ConsoleLogger());
+        SingleThreadFlameRenderer renderer = new SingleThreadFlameRenderer();
 
         RenderConfig config = new RenderConfigFactory()
                 .defaultConfig()
@@ -40,7 +39,7 @@ class SingleThreadFlameRendererTest {
 
     @Test
     void render_whenIterationCountIsOne_returnsImageWithExpectedWidth() {
-        SingleThreadFlameRenderer renderer = new SingleThreadFlameRenderer(new ConsoleLogger());
+        SingleThreadFlameRenderer renderer = new SingleThreadFlameRenderer();
 
         RenderConfig config = new RenderConfigFactory()
                 .defaultConfig()

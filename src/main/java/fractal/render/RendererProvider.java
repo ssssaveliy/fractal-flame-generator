@@ -1,17 +1,12 @@
 package fractal.render;
 
 import fractal.config.RenderConfig;
-import fractal.util.ConsoleLogger;
 
 public final class RendererProvider {
 
     private static final int SINGLE_THREAD = 1;
 
-    private final ConsoleLogger logger;
-
-    public RendererProvider(ConsoleLogger logger) {
-        this.logger = logger;
-    }
+    public RendererProvider() {}
 
     public FlameRenderer get(RenderConfig config) {
         if (config == null) {
@@ -19,7 +14,7 @@ public final class RendererProvider {
         }
 
         if (config.threads() <= SINGLE_THREAD) {
-            return new SingleThreadFlameRenderer(logger);
+            return new SingleThreadFlameRenderer();
         }
 
         return new MultiThreadFlameRenderer();

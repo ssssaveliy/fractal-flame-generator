@@ -36,7 +36,7 @@ public final class Main {
     public static void main(String[] args) {
         ConsoleLogger logger = new ConsoleLogger();
         Main app = new Main(
-                logger, new CliParser(), new RenderConfigFactory(), new RendererProvider(logger), new PngImageWriter());
+                logger, new CliParser(), new RenderConfigFactory(), new RendererProvider(), new PngImageWriter());
         app.run(args);
     }
 
